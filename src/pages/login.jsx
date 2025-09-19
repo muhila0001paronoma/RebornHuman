@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import Footer from '../components/footer'
 
 const LoginPage = ({ onCreateAccount, onForgotPassword, isModal, onClose }) => {
   const [formData, setFormData] = useState({
@@ -212,6 +213,7 @@ const LoginPage = ({ onCreateAccount, onForgotPassword, isModal, onClose }) => {
              </form>
            </div>
          </div>
+         {!isModal && <Footer />}
     </div>
   )
 }

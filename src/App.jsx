@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react'
 import './App.css'
 import HomePage from './pages/home'
+import ServicesPage from './pages/services'
 import LoginPage from './pages/login'
 import CreateAccountPage from './pages/createaccount'
 import ForgotPasswordPage from './pages/forgotpassword'
@@ -17,6 +18,7 @@ function App() {
   const showCreateAccount = () => setCurrentPage('createaccount')
   const showForgotPassword = () => setCurrentPage('forgotpassword')
   const showHome = () => setCurrentPage('home')
+  const showServices = () => setCurrentPage('services')
   const showProducts = () => setCurrentPage('products')
   const showAbout = () => setCurrentPage('about')
   const showContact = () => setCurrentPage('contact')
@@ -45,7 +47,7 @@ function App() {
     <div>
       {currentPage === 'home' ? (
         <>
-          <HomePage onSignIn={openLoginModal} onProducts={showProducts} onAbout={showAbout} onContact={showContact} />
+          <HomePage onSignIn={openLoginModal} onProducts={showProducts} onAbout={showAbout} onContact={showContact} onServices={showServices} />
           {loginModalOpen && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={closeLoginModal}>
               <div className="relative w-full max-w-4xl mx-4 rounded-2xl bg-white shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
@@ -54,6 +56,8 @@ function App() {
             </div>
           )}
         </>
+      ) : currentPage === 'services' ? (
+        <ServicesPage onSignIn={openLoginModal} onProducts={showProducts} onAbout={showAbout} onHome={showHome} onContact={showContact} />
       ) : currentPage === 'products' ? (
         <ProductsPage onHome={showHome} onSignIn={openLoginModal} onContact={showContact} />
       ) : currentPage === 'about' ? (

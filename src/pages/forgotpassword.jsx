@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import Footer from '../components/footer'
 
 const ForgotPasswordPage = ({ onBackToLogin }) => {
   const [formData, setFormData] = useState({
@@ -157,6 +158,7 @@ const ForgotPasswordPage = ({ onBackToLogin }) => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   )
 }
